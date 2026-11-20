@@ -204,13 +204,13 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#3597A4] shrink-0" />
-                <span>+91 9899711530</span>
+                <span>+91 9220556635</span>
               </div>
 
               <a
                 href={role === 'hospital' && isLoggedIn 
-                  ? "https://wa.me/919899711530?text=Hello%2C%20I%20am%20interested%20in%20hospital%20partnership."
-                  : "https://wa.me/919899711530?text=Hello%2C%20I%20am%20interested%20in%20clinical%20training."
+                  ? "https://wa.me/919220556635?text=Hello%2C%20I%20am%20interested%20in%20hospital%20partnership."
+                  : "https://wa.me/919220556635?text=Hello%2C%20I%20am%20interested%20in%20clinical%20training."
                 }
                 target="_blank"
                 rel="noreferrer"

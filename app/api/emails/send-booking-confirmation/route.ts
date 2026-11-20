@@ -175,7 +175,7 @@ export async function POST(req: NextRequest) {
 
             <div class="footer">
               <p>This is an automated email from TrainMedix. Please do not reply to this email.</p>
-              <p>For support, contact: support@trainmedix.com | WhatsApp: +91-XXXX-XXXX-XX</p>
+              <p>For support, contact: support@trainmedix.com | WhatsApp: +91 9220556635</p>
               <p style="margin-top: 15px;">© 2026 TrainMedix. All rights reserved. | Privacy Policy | Terms of Service</p>
             </div>
           </div>
