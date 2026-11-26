@@ -7,6 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   ShieldCheck,
   Phone,
+  Mail,
   MapPin,
   CheckCircle2,
   ArrowUp,
@@ -206,6 +207,13 @@ export const Footer: React.FC = () => {
                 <Phone className="w-4 h-4 text-[#3597A4] shrink-0" />
                 <span>+91 9220556635</span>
               </div>
+              <a
+                href="mailto:info@trainmedix.com"
+                className="flex items-center gap-2.5 hover:text-[#3597A4] transition"
+              >
+                <Mail className="w-4 h-4 text-[#3597A4] shrink-0" />
+                <span>info@trainmedix.com</span>
+              </a>
 
               <a
                 href={role === 'hospital' && isLoggedIn 

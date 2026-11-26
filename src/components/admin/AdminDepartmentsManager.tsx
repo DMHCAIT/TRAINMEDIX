@@ -36,9 +36,20 @@ interface Batch {
 
 const addMonths = (date: string, months: number) => {
   if (!date) return '';
-  const d = new Date(date);
+  const d = new Date(`${date}T00:00:00`);
   d.setMonth(d.getMonth() + months);
-  return d.toISOString().slice(0, 10);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const getTodayForBatch = () => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 };
 
 export const AdminDepartmentsManager: React.FC = () => {
@@ -445,13 +456,14 @@ Error details: ${err.message}`);
 
   const addBatch = (compositeKey: string) => {
     const defaultDuration = formData.durationOptions[0] || 1;
+    const startDate = getTodayForBatch();
     setFormData(prev => ({
       ...prev,
       batches: {
         ...prev.batches,
         [compositeKey]: [
           ...(prev.batches[compositeKey] || []),
-          { durationMonths: defaultDuration, startDate: '', endDate: '', seats: 1 }
+          { durationMonths: defaultDuration, startDate, endDate: addMonths(startDate, defaultDuration), seats: 1 }
         ]
       }
     }));

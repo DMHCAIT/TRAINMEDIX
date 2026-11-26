@@ -400,6 +400,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             const months = row.duration_months || 1;
             const seatsLeft = (row.available_seats ?? 0) - (row.booked_seats ?? 0);
             const total = row.available_seats ?? 0;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const endDate = row.end_date ? new Date(`${row.end_date}T00:00:00`) : null;
+            const isFilled = seatsLeft <= 0 || (!!endDate && endDate < today);
 
             return {
               id: row.id,
@@ -414,7 +418,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               monthlyFee: offering.pricing?.[String(months)]
                 ? Math.round(Number(offering.pricing[String(months)]) / months)
                 : 0,
-              status: seatsLeft <= 0 ? 'Sold Out' : seatsLeft <= 2 ? 'Filling Fast' : 'Open'
+              status: isFilled ? 'Filled' : seatsLeft <= 2 ? 'Filling Fast' : 'Open'
             } as TrainingSlot;
           });
 

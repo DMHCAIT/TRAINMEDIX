@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -303,6 +303,20 @@ export const BookingWizard: React.FC = () => {
     if (!uploadedDegreeFile || !selectedSlot) {
       setIsPaymentModalOpen(false);
       setStep6Error('The selected batch or degree certificate is missing. Please review your booking details.');
+      return;
+    }
+
+    const selectedEndDate = selectedSlot.endDate ? new Date(`${selectedSlot.endDate}T00:00:00`) : null;
+    const isSelectedFilled = selectedSlot.status === 'Filled'
+      || selectedSlot.status === 'Sold Out'
+      || selectedSlot.availableSeats <= 0
+      || (!!selectedEndDate && selectedEndDate < new Date(new Date().toDateString()));
+
+    if (isSelectedFilled) {
+      setIsPaymentModalOpen(false);
+      setStep6Error('This batch is filled or has ended. Please select another batch.');
+      setSelectedSlotId('');
+      setBookingStep(5);
       return;
     }
 
@@ -850,6 +864,9 @@ export const BookingWizard: React.FC = () => {
                       const selected = selectedSlotId === s.id;
                       const slotHosp = hospitals.find((h) => h.id === s.hospitalId) || selectedHospital;
                       const slotDept = departments.find((d) => d.id === s.departmentId) || selectedDepartment;
+                      const endDate = s.endDate ? new Date(`${s.endDate}T00:00:00`) : null;
+                      const isExpired = !!endDate && endDate < new Date(new Date().toDateString());
+                      const isFilled = s.status === 'Filled' || s.status === 'Sold Out' || s.availableSeats <= 0 || isExpired;
 
                       const totalFee = getPriceForDuration(selectedDuration);
 
@@ -857,12 +874,15 @@ export const BookingWizard: React.FC = () => {
                         <div
                           key={s.id}
                           onClick={() => {
+                            if (isFilled) return;
                             setSelectedSlotId(s.id);
                             setTimeout(() => setBookingStep(6), 150);
                           }}
-                          className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${selected
+                          className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isFilled
+                            ? 'bg-slate-100 border-slate-200 opacity-70 cursor-not-allowed'
+                            : selected
                             ? 'bg-[#E6F4F6] border-[#3597A4] shadow-md ring-2 ring-[#3597A4]/20'
-                            : 'bg-white border-slate-200/90 hover:border-[#3597A4] hover:bg-[#F4F9F6] hover:shadow-md'
+                            : 'bg-white border-slate-200/90 hover:border-[#3597A4] hover:bg-[#F4F9F6] hover:shadow-md cursor-pointer'
                             }`}
                         >
                           <div className="space-y-2 flex-1 min-w-0">
@@ -876,9 +896,12 @@ export const BookingWizard: React.FC = () => {
                                 </span>
                               )}
                               {/* Seat Capacity Warning */}
-                              <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-extrabold px-2.5 py-0.5 rounded-md">
-                                <AlertTriangle className="w-3 h-3 text-amber-600 animate-bounce" />
-                                <span>{s.availableSeats} seats available!</span>
+                              <span className={`inline-flex items-center gap-1 border text-[10px] font-extrabold px-2.5 py-0.5 rounded-md ${isFilled
+                                ? 'bg-slate-200 text-slate-600 border-slate-300'
+                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                                }`}>
+                                {isFilled ? <CheckCircle2 className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3 text-amber-600 animate-bounce" />}
+                                <span>{isFilled ? 'Filled' : `${s.availableSeats} seats available!`}</span>
                               </span>
                             </div>
 
@@ -920,13 +943,16 @@ export const BookingWizard: React.FC = () => {
 
                             <button
                               type="button"
-                              className={`w-auto px-4 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs ${selected
+                              disabled={isFilled}
+                              className={`w-auto px-4 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 shadow-xs ${isFilled
+                                ? 'bg-slate-300 text-slate-600 cursor-not-allowed'
+                                : selected
                                 ? 'bg-[#3597A4] text-white'
-                                : 'bg-slate-100 hover:bg-[#3597A4] text-slate-700 hover:text-white'
+                                : 'bg-slate-100 hover:bg-[#3597A4] text-slate-700 hover:text-white cursor-pointer'
                                 }`}
                             >
-                              <span>{selected ? 'Selected' : 'Select Slot'}</span>
-                              {selected ? <CheckCircle2 className="w-4 h-4 text-white" /> : <ChevronRight className="w-4 h-4" />}
+                              <span>{isFilled ? 'Filled' : selected ? 'Selected' : 'Select Slot'}</span>
+                              {isFilled ? <CheckCircle2 className="w-4 h-4" /> : selected ? <CheckCircle2 className="w-4 h-4 text-white" /> : <ChevronRight className="w-4 h-4" />}
                             </button>
                           </div>
                         </div>

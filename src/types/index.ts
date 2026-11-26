@@ -81,7 +81,7 @@ export interface TrainingSlot {
   totalSeats: number;
   availableSeats: number;
   monthlyFee: number;
-  status: 'Open' | 'Filling Fast' | 'Sold Out';
+  status: 'Open' | 'Filling Fast' | 'Sold Out' | 'Filled';
 }
 
 export interface Booking {

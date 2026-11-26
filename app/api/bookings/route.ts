@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionUser } from '../../../src/lib/authSession';
 import { supabaseAdmin } from '../../../src/lib/supabase';
+import { departmentOfferingStore } from '../../../src/lib/departmentOfferingsDb';
 import type { Booking } from '../../../src/types';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -104,6 +105,27 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { success: false, error: 'Complete booking, batch, and degree certificate details are required.' },
         { status: 400 }
+      );
+    }
+
+    const batches = await departmentOfferingStore.getBatches();
+    const selectedBatch = batches.find((batch: any) => batch.id === body.slotId);
+    const batchEndDate = selectedBatch?.end_date ? new Date(`${selectedBatch.end_date}T00:00:00`) : null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const seatsLeft = selectedBatch
+      ? (selectedBatch.available_seats ?? 0) - (selectedBatch.booked_seats ?? 0)
+      : 0;
+
+    if (!selectedBatch
+      || selectedBatch.status === 'full'
+      || selectedBatch.status === 'completed'
+      || selectedBatch.status === 'cancelled'
+      || seatsLeft <= 0
+      || (!!batchEndDate && batchEndDate < today)) {
+      return NextResponse.json(
+        { success: false, error: 'This batch is filled or has ended. Please select another batch.' },
+        { status: 409 }
       );
     }
 
