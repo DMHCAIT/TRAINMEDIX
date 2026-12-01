@@ -201,7 +201,7 @@ export const Footer: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#3597A4] shrink-0 mt-0.5" />
-                <span>8-2-351/W/B 1st Floor, Green Valley, Navodaya society, Banjara Hills Road no-3, Behind Times of India, Hyderabad, Telangana 500034</span>
+                <span>Hyderabad, Telangana, India</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#3597A4] shrink-0" />
