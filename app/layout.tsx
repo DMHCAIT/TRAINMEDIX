@@ -32,18 +32,7 @@ export default function RootLayout({
         <Script
           id="google-tag-manager"
           strategy="beforeInteractive"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-TWXTPWRH"
-        />
-        <Script
-          id="google-tag-manager-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-            `,
-          }}
+          src="/gtm-init.js"
         />
       </head>
       <body className="bg-slate-50 text-slate-900 font-sans antialiased">
