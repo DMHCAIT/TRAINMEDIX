@@ -25,10 +25,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta
+          name="business-profile-verification"
+          content="_1yAtwtgk6BY66vz2ADKmhOwTlbRcVws8v_HRkj2Jos"
+        />
         <Script
           id="google-tag-manager"
           strategy="beforeInteractive"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-WLJKK63Q"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TWXTPWRH"
         />
         <Script
           id="google-tag-manager-init"
@@ -43,15 +47,6 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-slate-50 text-slate-900 font-sans antialiased">
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-WLJKK63Q"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-            title="Google Tag Manager"
-          />
-        </noscript>
         <AppProvider>
           <div className="min-h-screen flex flex-col justify-between">
             <Navbar />
