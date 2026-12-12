@@ -36,6 +36,15 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-slate-50 text-slate-900 font-sans antialiased">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TWXTPWRH"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <AppProvider>
           <div className="min-h-screen flex flex-col justify-between">
             <Navbar />
