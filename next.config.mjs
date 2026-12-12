@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Keep the GTM noscript immediately after body for Search Console verification.
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       {
