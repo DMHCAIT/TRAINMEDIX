@@ -5,6 +5,7 @@ import '../src/index.css';
 import { AppProvider } from '../src/context/AppContext';
 import { Navbar } from '../src/components/layout/Navbar';
 import { Footer } from '../src/components/layout/Footer';
+import { MetaPixelPageView } from '../src/components/analytics/MetaPixelPageView';
 // import { WhatsAppWidget } from '../src/components/support/WhatsAppWidget'; // TODO: Hidden for now
 
 export const metadata: Metadata = {
@@ -34,6 +35,11 @@ export default function RootLayout({
           strategy="beforeInteractive"
           src="/gtm-init.js"
         />
+        <Script
+          id="meta-pixel"
+          strategy="beforeInteractive"
+          src="/meta-pixel.js"
+        />
       </head>
       <body className="bg-slate-50 text-slate-900 font-sans antialiased">
         <noscript>
@@ -45,6 +51,17 @@ export default function RootLayout({
             title="Google Tag Manager"
           />
         </noscript>
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            height="1"
+            width="1"
+            style={{ display: 'none' }}
+            src="https://www.facebook.com/tr?id=1707664661010797&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
+        <MetaPixelPageView />
         <AppProvider>
           <div className="min-h-screen flex flex-col justify-between">
             <Navbar />
