@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -170,24 +171,29 @@ export const Footer: React.FC = () => {
               <h5 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-heading">Company & Legal</h5>
               <ul className="space-y-3 text-xs">
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#3597A4] transition cursor-pointer">
+                  <Link href="/about-us" className="hover:text-[#3597A4] transition">
                     About Us
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#3597A4] transition cursor-pointer">
+                  <Link href="/privacy-policy" className="hover:text-[#3597A4] transition">
                     Privacy Policy
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#3597A4] transition cursor-pointer">
+                  <Link href="/terms-and-conditions" className="hover:text-[#3597A4] transition">
                     Terms & Conditions
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#3597A4] transition cursor-pointer">
+                  <Link href="/disclaimer" className="hover:text-[#3597A4] transition">
                     Disclaimer
-                  </a>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/refund-policy" className="hover:text-[#3597A4] transition">
+                    Refund Policy
+                  </Link>
                 </li>
               </ul>
             </div>
