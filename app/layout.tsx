@@ -57,7 +57,7 @@ export default function RootLayout({
             height="1"
             width="1"
             style={{ display: 'none' }}
-            src="https://www.facebook.com/tr?id=1707664661010797&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=3404131036438521&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>
